@@ -368,6 +368,11 @@ body {
   --callout-title-padding: var(--size-4-3) var(--size-4-4);
   --callout-content-padding: var(--size-4-1) var(--size-4-4)
     calc(var(--size-4-1) + var(--callout-shadow-offset)) var(--size-4-4);
+  /* Obsidian 1.16+ starts callout text under the title, not under the icon:
+  title padding + icon (font size) + gap. Older apps ignore the variable. */
+  --callout-content-indent: calc(
+    var(--size-4-4) + var(--font-text-size) + var(--size-4-2)
+  );
   --callout-radius: var(--radius-m);
   --callout-blend-mode: unset;
   --checklist-done-decoration: line-through;
@@ -794,7 +799,6 @@ body {
 }
 /* @end palette */
 .theme-light {
-  color-scheme: light;
   --color-l-alpha-gray: color-mix(in srgb, var(--color-l-gray-70) 15%, transparent);
   --color-l-alpha-red: color-mix(in srgb, var(--color-l-red-90) 20%, transparent);
   --color-l-alpha-orange: color-mix(in srgb, var(--color-l-orange-80) 20%, transparent);
@@ -1890,7 +1894,6 @@ body {
 ────────────────────────────────────*/
 
 .theme-dark {
-  color-scheme: dark;
   --color-d-alpha-gray: color-mix(in srgb, var(--color-d-gray-50) 20%, transparent);
   --color-d-alpha-red: color-mix(in srgb, var(--color-d-red-40) 20%, transparent);
   --color-d-alpha-orange: color-mix(in srgb, var(--color-d-orange-40) 20%, transparent);
@@ -3556,30 +3559,6 @@ button[disabled="true"] {
     box-shadow: var(--copy-code-btn-shadow);
   }
 }
-.mod-community-modal .modal-sidebar button.clickable-icon {
-  color: var(--icon-color);
-  padding: unset;
-}
-.mod-community-modal .modal-sidebar button.clickable-icon:hover {
-  color: var(--icon-color-hover);
-  background: var(--icon-bg-hover);
-  cursor: var(--cursor);
-}
-.mod-community-modal .modal-sidebar button.clickable-icon:active {
-  color: var(--icon-color-active);
-  background: var(--icon-bg-pressed);
-}
-.mod-community-modal .modal-sidebar button.clickable-icon.has-active-menu,
-.mod-community-modal .modal-sidebar button.clickable-icon.has-active-menu {
-  color: var(--icon-color-active);
-  background: var(--icon-bg-active-menu);
-}
-.mod-community-modal .modal-sidebar button.clickable-icon.has-active-menu:hover,
-.mod-community-modal
-  .modal-sidebar
-  button.clickable-icon.has-active-menu:hover {
-  color: var(--icon-color-active);
-}
 .search-result-file-match button.search-result-file-match-replace-button {
   padding: var(--button-s-padding);
   border-radius: var(--button-s-radius);
@@ -3798,8 +3777,6 @@ otherwise covers the first group title. */
 .is-phone .modal {
   border-radius: var(--size-4-4) var(--size-4-4) 0 0;
 }
-.is-phone .modal-title {
-}
 .is-phone .mod-confirmation .modal:not(.mod-lg) {
   border: 1px solid var(--background-modifier-border-hover);
 }
@@ -3829,9 +3806,6 @@ otherwise covers the first group title. */
   color: var(--inline-code-bg);
   background: var(--inline-code-color);
   box-shadow: var(--community-item-flair-shadow);
-}
-.tree-item-self {
-  border-radius: var(--nav-item-radius);
 }
 .tree-item-self.is-clickable.is-active:not(.nav-file-title) {
   box-shadow: var(--nav-item-shadow-active);
@@ -5043,9 +5017,6 @@ input[type="number"]:focus-visible {
 }
 .search-input-container input:not(.is-mobile .search-input-container input) {
   padding-inline-start: 28px;
-}
-.search-input-clear-button {
-  cursor: var(--cursor);
 }
 .search-input-clear-button:hover {
   color: var(--search-clear-button-color-hover);
@@ -6461,9 +6432,6 @@ ol > li::marker,
 .footnote-backref {
   color: var(--text-muted);
 }
-ol > li.is-collapsed::marker {
-  color: var(--list-marker-color-collapsed);
-}
 .callout-title .callout-icon,
 .callout-title .callout-fold {
   filter: var(--callout-icon-fold-filter);
@@ -6494,9 +6462,6 @@ ol > li.is-collapsed::marker {
   box-shadow: var(--callout-content-shadow);
   border-bottom-right-radius: var(--callout-radius);
   border-bottom-left-radius: var(--callout-radius);
-}
-.callout .callout-content {
-  padding: var(--callout-content-padding);
 }
 body {
   --callout-icon-general: shapes;
@@ -7295,7 +7260,6 @@ properties card that pushes it past the frame on both sides. */
   color: var(--metadata-key-input-color-active);
 }
 .multi-select-pill-remove-button {
-  color: var(--pill-color-remove);
   margin-inline-end: calc(var(--pill-padding-x) / 2);
   border-radius: 50%;
 }
@@ -8477,7 +8441,6 @@ body.alt-folder-icons
 }
 .search-result-file-match {
   transition: var(--anim-duration-fast) var(--anim-motion-smooth);
-  cursor: var(--cursor);
 }
 .search-result-file-match:hover {
   background: var(--search-result-background-hover);
