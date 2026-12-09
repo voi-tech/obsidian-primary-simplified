@@ -613,10 +613,12 @@ if (api) {
   );
   const obsidian = new Set(api.variables);
   // The --color-l-*/--color-d-* palettes are full scales on purpose; an
-  // unused step is not a leftover.
+  // unused step is not a leftover. Community plugin theming variables
+  // (Notebook Navigator: --nn-theme-*) are read by the plugin, not Obsidian.
+  const pluginVariable = (name) => name.startsWith("--nn-theme-");
   const orphans = [...themeVariables]
     .filter((name) => !read.has(name) && !obsidian.has(name))
-    .filter((name) => !palette(name))
+    .filter((name) => !palette(name) && !pluginVariable(name))
     .sort();
   if (orphans.length) {
     warn(

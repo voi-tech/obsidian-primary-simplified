@@ -105,7 +105,12 @@ The theme includes:
 - **No dedicated Calendar or Kanban plugin skins.** The theme's scope is
   limited to core Obsidian surfaces instead of maintaining bespoke styling
   for specific community plugins that can drift out of sync with plugin
-  updates.
+  updates. The one exception is a plugin that publishes theming variables:
+  the theme then sets only those variables, never selectors into the
+  plugin's markup. Today that is
+  [Notebook Navigator](https://github.com/johansan/notebook-navigator): its
+  selection, rounding, tag pills and secondary text follow the core file
+  explorer, and its dates, folders, tags and counts meet WCAG AA contrast.
 - **Removed unused per-folder bookmark color aliases.** These duplicated the
   folder color variables without being exposed anywhere in Style Settings.
   Folder and bookmark coloring now share one consolidated preset.

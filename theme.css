@@ -8482,6 +8482,30 @@ body.alt-folder-icons
   background-color: var(--inline-query-bg);
   box-shadow: var(--inline-query-shadow);
 }
+
+/* Notebook Navigator (community plugin): only the variables it documents for
+themes (docs/theming-guide.md), pointed at the theme's own roles, so the
+plugin looks like the core file explorer. No selectors into its markup.
+Its default secondary text (50% and 70% of the text colour) is below 4.5:1
+on this palette; the theme's muted text meets it. */
+body {
+  --nn-theme-foreground-muted: var(--text-muted);
+  --nn-theme-foreground-faded: var(--text-muted);
+  --nn-theme-navitem-border-radius: var(--nav-item-radius);
+  /* The core file explorer marks the open note the same way whether or not
+  the sidebar has focus; the plugin's "inactive" selection follows suit. */
+  --nn-theme-navitem-selected-bg: var(--nav-item-background-active);
+  --nn-theme-navitem-selected-inactive-bg: var(--nav-item-background-active);
+  --nn-theme-navitem-selected-name-color: var(--nav-item-color-active);
+  --nn-theme-file-selected-bg: var(--nav-item-background-active);
+  --nn-theme-file-selected-inactive-bg: var(--nav-item-background-active);
+  --nn-theme-file-selected-name-color: var(--nav-item-color-active);
+  --nn-theme-file-tag-color: var(--tag-color);
+  --nn-theme-file-selected-tag-color: var(--tag-color);
+  --nn-theme-file-tag-bg: var(--tag-background);
+  --nn-theme-file-tag-border-color: var(--tag-border-color);
+  --nn-theme-file-tag-border-radius: var(--tag-radius);
+}
 .workspace-leaf-content[data-type="style-settings"] .view-content > div {
   width: min(100%, var(--file-line-width));
   margin-inline: auto;
