@@ -6741,6 +6741,14 @@ body.embed-hide-title .embed-title {
 .mod-root .workspace-tabs.mod-stacked .view-header {
   border-bottom: none;
 }
+/* Phone with floating navigation: the header floats over the note, so keep
+   Obsidian's own look there (no line under it, no painted band). The theme's
+   line and background above cut through banners and the pull-down command
+   palette (#10). */
+body.is-phone.is-floating-nav .workspace-leaf .view-header {
+  border-bottom-color: transparent;
+  background: transparent;
+}
 .mod-root
   .workspace-tabs.mod-stacked
   .view-header
