@@ -7677,10 +7677,8 @@ body {
   --bases-table-summary-background-hover: var(--background-modifier-hover);
   --bases-table-cell-background-active: var(--background-primary);
   --bases-table-cell-background-selected: var(--text-selection);
-  --bases-table-cell-shadow-active: inset 0 0 0 1px
-    var(--background-modifier-border-focus);
-  --bases-table-cell-shadow-focus: inset 0 0 0 1px
-    var(--background-modifier-border-focus);
+  --bases-table-cell-shadow-active: inset 0 0 0 2px var(--ps-focus-ring);
+  --bases-table-cell-shadow-focus: inset 0 0 0 2px var(--ps-focus-ring);
   --bases-cards-background: var(--background-primary);
   --bases-cards-container-background: transparent;
   --bases-cards-cover-background: var(--background-secondary);
@@ -9325,7 +9323,7 @@ body {
     [tabindex]:not([tabindex="-1"], [contenteditable], .cm-content, .cm-scroller, .metadata-container *)
   ):not(
     .stepper-button,
-    .sidebar-toggle-button,
+    div.sidebar-toggle-button,
     .date-picker-day,
     .multi-select-pill,
     .bases-table-container
@@ -9338,11 +9336,11 @@ body {
   --background-modifier-border-focus: var(--ps-focus-ring);
 }
 /* Controls that sit edge to edge or are clipped by their parent keep the ring
-Obsidian draws inside them, in the accent. A focused Bases table marks its
-active cell, so the whole table needs no ring. */
+Obsidian draws inside them, in the accent. The phone's floating sidebar button
+is a real button and takes the outer ring. */
 :is(
     .stepper-button,
-    .sidebar-toggle-button,
+    div.sidebar-toggle-button,
     .date-picker-day,
     .metadata-properties-heading,
     .multi-select-pill
@@ -9351,6 +9349,17 @@ active cell, so the whole table needs no ring. */
 }
 .metadata-property:focus-visible {
   box-shadow: 0 0 0 2px var(--ps-focus-ring);
+}
+/* A focused Bases table marks its active cell; until there is one, the ring
+goes around the table, drawn above the rows that would cover an outline. */
+.bases-table-container:focus-visible:not(:has(.bases-table-active-cell))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-cover);
+  outline: 2px solid var(--ps-focus-ring);
+  outline-offset: -2px;
+  pointer-events: none;
 }
 .bases-toolbar .bases-toolbar-item.bases-toolbar-views-menu .text-icon-button:focus-visible {
   outline-offset: -3px !important;
@@ -9362,7 +9371,7 @@ active cell, so the whole table needs no ring. */
   }
   :is(
       .stepper-button,
-      .sidebar-toggle-button,
+      div.sidebar-toggle-button,
       .date-picker-day,
       .multi-select-pill
     ):focus-visible {
@@ -9442,10 +9451,13 @@ a blank line between images starts a new row (= a new paragraph). */
 }
 
 /* Block widths: whole-note (wide/max) and per-block (table/img/iframe).
-The img variants skip the inline highlight colour swatch (Obsidian 1.14) and
+The img variants skip the inline highlight colour swatch (Obsidian 1.14), the
+editor's invisible .cm-widgetBuffer images and
 images the note sized explicitly with ![[image|300]]. Blocks inside lists,
-quotes and callouts keep Obsidian's width: the breakout is centred on the text
-column and would leave the pane from there.
+quotes, callouts, table cells, popovers and canvas cards keep Obsidian's width:
+the breakout is centred on the text column and would leave the pane from there.
+Tables are widened through the element around them, which Obsidian lets scroll
+sideways: widening the table itself cut off its first column.
 Scoped to .markdown-preview-view (not .markdown-reading-view - cssclasses
 land on the mode-root element, same as .cards/.list-cards above) and
 extended to Live Preview (.is-live-preview) to match this theme's own
@@ -9466,17 +9478,23 @@ already-unconstrained note. */
     .markdown-rendered.is-readable-line-width.table-wide,
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.table-wide
   )
-  table:not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *),
+  :is(.el-table, .cm-table-widget):not(
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+    ),
 :is(
     .markdown-rendered.is-readable-line-width.img-wide,
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.img-wide
   )
-  img:not(.highlight-swatch, [width]):not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *),
+  img:not(.highlight-swatch, .cm-widgetBuffer, [width]):not(
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+    ),
 :is(
     .markdown-rendered.is-readable-line-width.iframe-wide,
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.iframe-wide
   )
-  :is(iframe, .webview-frame):not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *) {
+  :is(iframe, .webview-frame):not(
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+    ) {
   /* Never wider than the pane, so split panes and phones do not cut it off. */
   --ps-wide: min(
     var(--line-width-wide, calc(var(--file-line-width) * 1.5)),
@@ -9484,7 +9502,8 @@ already-unconstrained note. */
   );
   width: var(--ps-wide);
   max-width: var(--ps-wide);
-  margin-inline: calc(50% - var(--ps-wide) / 2);
+  --ps-breakout: calc(50% - var(--ps-wide) / 2);
+  margin-inline: var(--ps-breakout);
 }
 /* "max" breaks a single block out to the width of the pane (not the OS
 window) using a container query scoped to the workspace leaf, so it can't
@@ -9497,22 +9516,34 @@ on as well - no per-class opt-in rule is needed here. */
     .markdown-rendered.table-max,
     .markdown-source-view.mod-cm6.is-live-preview.table-max
   )
-  table:not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *),
+  :is(.el-table, .cm-table-widget):not(
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+    ),
 :is(
     .markdown-rendered.img-max,
     .markdown-source-view.mod-cm6.is-live-preview.img-max
   )
-  img:not(.highlight-swatch, [width]):not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *),
+  img:not(.highlight-swatch, .cm-widgetBuffer, [width]):not(
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+    ),
 :is(
     .markdown-rendered.iframe-max,
     .markdown-source-view.mod-cm6.is-live-preview.iframe-max
   )
-  :is(iframe, .webview-frame):not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *) {
+  :is(iframe, .webview-frame):not(
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+    ) {
   /* 16px short of the pane: it leaves room for the scrollbar, which otherwise
   made the note scroll sideways. */
   width: calc(100cqw - 16px);
   max-width: calc(100cqw - 16px);
-  margin-inline: calc(50% - 50cqw + 8px);
+  --ps-breakout: calc(50% - 50cqw + 8px);
+  margin-inline: var(--ps-breakout);
+}
+/* Obsidian fixes this margin with !important in Live Preview; the fallback is
+its own value. */
+.markdown-source-view.mod-cm6 .cm-table-widget {
+  margin-inline: var(--ps-breakout, calc(-1 * var(--size-4-4))) !important;
 }
 /* In Live Preview the embed shrinks to its image, so the 50% above was 50% of
 nothing and pushed the image off the left edge; give it the full line. */
@@ -9520,7 +9551,9 @@ nothing and pushed the image off the left edge; give it the full line. */
     .img-max,
     .is-readable-line-width.img-wide
   )
-  :is(.image-embed, .image-wrapper):has(img:not(.highlight-swatch, [width])):not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *) {
+  :is(.image-embed, .image-wrapper):has(img:not(.highlight-swatch, .cm-widgetBuffer, [width])):not(
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+    ) {
   width: 100%;
 }
 :is(
@@ -9532,7 +9565,7 @@ nothing and pushed the image off the left edge; give it the full line. */
     .markdown-rendered.img-100,
     .markdown-source-view.mod-cm6.is-live-preview.img-100
   )
-  img:not(.highlight-swatch, [width]),
+  img:not(.highlight-swatch, .cm-widgetBuffer, [width]),
 :is(
     .markdown-rendered.iframe-100,
     .markdown-source-view.mod-cm6.is-live-preview.iframe-100
