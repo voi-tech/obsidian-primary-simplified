@@ -9323,7 +9323,13 @@ body {
         .metadata-container *
       ),
     [tabindex]:not([tabindex="-1"], [contenteditable], .cm-content, .cm-scroller, .metadata-container *)
-  ):not(.stepper-button, .sidebar-toggle-button, .bases-table-container):focus-visible {
+  ):not(
+    .stepper-button,
+    .sidebar-toggle-button,
+    .date-picker-day,
+    .multi-select-pill,
+    .bases-table-container
+  ):focus-visible {
   --background-modifier-border-focus: transparent;
   outline: 3px solid var(--ps-focus-ring) !important;
   outline-offset: 2px !important;
@@ -9353,6 +9359,9 @@ active cell, so the whole table needs no ring. */
   :focus-visible {
     outline: 2px solid Highlight !important;
     outline-offset: 1px !important;
+  }
+  :is(.stepper-button, .sidebar-toggle-button):focus-visible {
+    outline-offset: -2px !important;
   }
 }
 
@@ -9461,15 +9470,14 @@ already-unconstrained note. */
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.iframe-wide
   )
   :is(iframe, .webview-frame) {
-  width: var(--line-width-wide, calc(var(--file-line-width) * 1.5));
-  max-width: var(--line-width-wide, calc(var(--file-line-width) * 1.5));
-  margin-inline: calc(
-    (
-        var(--line-width-wide, calc(var(--file-line-width) * 1.5)) -
-          var(--file-line-width)
-      ) /
-      -2
+  /* Never wider than the pane, so split panes and phones do not cut it off. */
+  --ps-wide: min(
+    var(--line-width-wide, calc(var(--file-line-width) * 1.5)),
+    100cqw - 16px
   );
+  width: var(--ps-wide);
+  max-width: var(--ps-wide);
+  margin-inline: calc(50% - var(--ps-wide) / 2);
 }
 /* "max" breaks a single block out to the width of the pane (not the OS
 window) using a container query scoped to the workspace leaf, so it can't
@@ -9498,6 +9506,15 @@ on as well - no per-class opt-in rule is needed here. */
   width: calc(100cqw - 16px);
   max-width: calc(100cqw - 16px);
   margin-inline: calc(50% - 50cqw + 8px);
+}
+/* In Live Preview the embed shrinks to its image, so the 50% above was 50% of
+nothing and pushed the image off the left edge; give it the full line. */
+.markdown-source-view.mod-cm6.is-live-preview:is(
+    .img-max,
+    .is-readable-line-width.img-wide
+  )
+  :is(.image-embed, .image-wrapper):has(img:not([width])) {
+  width: 100%;
 }
 :is(
     .markdown-rendered.table-100,
