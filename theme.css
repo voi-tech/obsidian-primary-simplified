@@ -9452,12 +9452,13 @@ a blank line between images starts a new row (= a new paragraph). */
 
 /* Block widths: whole-note (wide/max) and per-block (table/img/iframe).
 The img variants skip the inline highlight colour swatch (Obsidian 1.14), the
-editor's invisible .cm-widgetBuffer images and
-images the note sized explicitly with ![[image|300]]. Blocks inside lists,
-quotes, callouts, table cells, popovers and canvas cards keep Obsidian's width:
-the breakout is centred on the text column and would leave the pane from there.
-Tables are widened through the element around them, which Obsidian lets scroll
-sideways: widening the table itself cut off its first column.
+editor's invisible .cm-widgetBuffer images and images the note sized
+explicitly with ![[image|300]]. Blocks inside lists, quotes, callouts, table
+cells, popovers, canvas cards and embedded notes keep Obsidian's width: the
+breakout is centred on the text column and would leave the pane from there.
+Markdown tables are widened through the element around them, which Obsidian
+lets scroll sideways: widening the table itself cut off its first column. HTML
+tables in Live Preview have no such element and are widened directly.
 Scoped to .markdown-preview-view (not .markdown-reading-view - cssclasses
 land on the mode-root element, same as .cards/.list-cards above) and
 extended to Live Preview (.is-live-preview) to match this theme's own
@@ -9478,22 +9479,22 @@ already-unconstrained note. */
     .markdown-rendered.is-readable-line-width.table-wide,
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.table-wide
   )
-  :is(.el-table, .cm-table-widget):not(
-      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+  :is(.el-table, .cm-table-widget:not(.is-loading), .cm-html-embed > table):not(
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node, .markdown-embed) *
     ),
 :is(
     .markdown-rendered.is-readable-line-width.img-wide,
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.img-wide
   )
   img:not(.highlight-swatch, .cm-widgetBuffer, [width]):not(
-      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node, .markdown-embed) *
     ),
 :is(
     .markdown-rendered.is-readable-line-width.iframe-wide,
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.iframe-wide
   )
   :is(iframe, .webview-frame):not(
-      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node, .markdown-embed) *
     ) {
   /* Never wider than the pane, so split panes and phones do not cut it off. */
   --ps-wide: min(
@@ -9516,22 +9517,22 @@ on as well - no per-class opt-in rule is needed here. */
     .markdown-rendered.table-max,
     .markdown-source-view.mod-cm6.is-live-preview.table-max
   )
-  :is(.el-table, .cm-table-widget):not(
-      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+  :is(.el-table, .cm-table-widget:not(.is-loading), .cm-html-embed > table):not(
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node, .markdown-embed) *
     ),
 :is(
     .markdown-rendered.img-max,
     .markdown-source-view.mod-cm6.is-live-preview.img-max
   )
   img:not(.highlight-swatch, .cm-widgetBuffer, [width]):not(
-      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node, .markdown-embed) *
     ),
 :is(
     .markdown-rendered.iframe-max,
     .markdown-source-view.mod-cm6.is-live-preview.iframe-max
   )
   :is(iframe, .webview-frame):not(
-      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node, .markdown-embed) *
     ) {
   /* 16px short of the pane: it leaves room for the scrollbar, which otherwise
   made the note scroll sideways. */
@@ -9552,7 +9553,7 @@ nothing and pushed the image off the left edge; give it the full line. */
     .is-readable-line-width.img-wide
   )
   :is(.image-embed, .image-wrapper):has(img:not(.highlight-swatch, .cm-widgetBuffer, [width])):not(
-      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node) *
+      :is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote, td, th, .popover, .canvas-node, .markdown-embed) *
     ) {
   width: 100%;
 }
