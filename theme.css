@@ -9360,7 +9360,12 @@ active cell, so the whole table needs no ring. */
     outline: 2px solid Highlight !important;
     outline-offset: 1px !important;
   }
-  :is(.stepper-button, .sidebar-toggle-button):focus-visible {
+  :is(
+      .stepper-button,
+      .sidebar-toggle-button,
+      .date-picker-day,
+      .multi-select-pill
+    ):focus-visible {
     outline-offset: -2px !important;
   }
 }
@@ -9438,7 +9443,9 @@ a blank line between images starts a new row (= a new paragraph). */
 
 /* Block widths: whole-note (wide/max) and per-block (table/img/iframe).
 The img variants skip the inline highlight colour swatch (Obsidian 1.14) and
-images the note sized explicitly with ![[image|300]].
+images the note sized explicitly with ![[image|300]]. Blocks inside lists,
+quotes and callouts keep Obsidian's width: the breakout is centred on the text
+column and would leave the pane from there.
 Scoped to .markdown-preview-view (not .markdown-reading-view - cssclasses
 land on the mode-root element, same as .cards/.list-cards above) and
 extended to Live Preview (.is-live-preview) to match this theme's own
@@ -9459,17 +9466,17 @@ already-unconstrained note. */
     .markdown-rendered.is-readable-line-width.table-wide,
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.table-wide
   )
-  table,
+  table:not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *),
 :is(
     .markdown-rendered.is-readable-line-width.img-wide,
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.img-wide
   )
-  img:not(.highlight-swatch, [width]),
+  img:not(.highlight-swatch, [width]):not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *),
 :is(
     .markdown-rendered.is-readable-line-width.iframe-wide,
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.iframe-wide
   )
-  :is(iframe, .webview-frame) {
+  :is(iframe, .webview-frame):not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *) {
   /* Never wider than the pane, so split panes and phones do not cut it off. */
   --ps-wide: min(
     var(--line-width-wide, calc(var(--file-line-width) * 1.5)),
@@ -9490,17 +9497,17 @@ on as well - no per-class opt-in rule is needed here. */
     .markdown-rendered.table-max,
     .markdown-source-view.mod-cm6.is-live-preview.table-max
   )
-  table,
+  table:not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *),
 :is(
     .markdown-rendered.img-max,
     .markdown-source-view.mod-cm6.is-live-preview.img-max
   )
-  img:not(.highlight-swatch, [width]),
+  img:not(.highlight-swatch, [width]):not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *),
 :is(
     .markdown-rendered.iframe-max,
     .markdown-source-view.mod-cm6.is-live-preview.iframe-max
   )
-  :is(iframe, .webview-frame) {
+  :is(iframe, .webview-frame):not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *) {
   /* 16px short of the pane: it leaves room for the scrollbar, which otherwise
   made the note scroll sideways. */
   width: calc(100cqw - 16px);
@@ -9513,7 +9520,7 @@ nothing and pushed the image off the left edge; give it the full line. */
     .img-max,
     .is-readable-line-width.img-wide
   )
-  :is(.image-embed, .image-wrapper):has(img:not([width])) {
+  :is(.image-embed, .image-wrapper):has(img:not(.highlight-swatch, [width])):not(:is(li, blockquote, .callout, .HyperMD-list-line, .HyperMD-quote) *) {
   width: 100%;
 }
 :is(
