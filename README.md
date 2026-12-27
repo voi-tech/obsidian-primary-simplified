@@ -12,11 +12,11 @@ Requires **Obsidian 1.13 or newer**: the theme styles 1.13+ surfaces
 (including Bases) and relies on CSS variables introduced in that release.
 It also supports Obsidian 1.14: coloured highlights, the Bases kanban
 layout, the redesigned empty tab and the ribbon's new logical-side class
-names. Tested on Obsidian 1.15.1, whose Mermaid diagrams take the theme's
-colours natively, and on 1.16.0 (early access; desktop, phone layout checked
-in desktop emulation only). On 1.16 callout text starts under the title, as in
-Obsidian's own theme, and the new date picker, footnote labels and plugin
-browser use Obsidian's own styling with the theme's colours.
+names. Tested on Obsidian 1.16.2 in light and dark mode on the desktop; phone
+and tablet layouts were checked in desktop emulation only. On 1.16 callout text
+starts under the title, as in Obsidian's own theme, and the date picker, number
+stepper, footnote labels, phone toolbar and plugin browser use Obsidian's own
+styling with the theme's colours.
 
 Where Obsidian already styles something well, the theme leaves it to
 Obsidian instead of repeating or overriding it.

@@ -1019,8 +1019,6 @@ body {
   --checkbox-color-hover: var(--color-l-green-80);
   --checked-border-color: rgba(0, 0, 0, 0.15);
   --checked-border-color-hover: rgba(0, 0, 0, 0.1);
-  --checkbox-border-color: var(--color-l-gray-60);
-  --checkbox-border-color-hover: var(--color-l-gray-70);
   --checklist-bg: var(--color-l-gray-10);
   --checklist-shadow-hover: 0px 0px 0px 3px rgba(0, 0, 0, 0.07);
   --checklist-done-color: var(--text-muted);
@@ -1199,7 +1197,6 @@ body {
     inset 0px 0px 0px 1px rgba(0, 0, 0, 0.08),
     0px 0px 0px 1px rgba(255, 255, 255, 0.08);
   --slider-thumb-bg: var(--color-l-gray-10);
-  --slider-thumb-border-width: 0px;
   --slider-thumb-shadow:
     inset 0px 0px 0px 1px rgba(0, 0, 0, 0.15),
     inset 0px 1px 0px 1px rgba(255, 255, 255, 1),
@@ -1686,7 +1683,7 @@ body {
     var(--editor-bg-color)
   );
   --inline-query-shadow: 0px 1px 10px 0px rgba(0, 0, 0, 0.06);
-  --kbd-color: var(--color-l-red-100);
+  --kbd-color: var(--color-l-red-110);
   --kbd-background: var(--color-l-gray-40);
   --kbd-shadow:
     inset 0px 0px 0px 1px rgba(0, 0, 0, 0.03),
@@ -1711,7 +1708,7 @@ body {
     var(--link-ahref-color-hover) var(--link-decoration-opacity),
     transparent
   );
-  --link-unresolved-color: var(--color-l-gray-100);
+  --link-unresolved-color: var(--color-l-gray-110);
   --link-unresolved-decoration-color: color-mix(
     in srgb,
     var(--link-unresolved-color) var(--link-decoration-opacity),
@@ -1811,18 +1808,8 @@ body {
 .theme-light.is-mobile {
   --mobile-sidebar-background: var(--background-secondary);
   --nav-item-color: var(--text-muted);
-  --mobile-toolbar-bg: color-mix(
-    in srgb,
-    var(--background-primary) 50%,
-    var(--background-primary-alt)
-  );
   --navbar-shadow:
     0px 4px 20px 0px rgba(0, 0, 0, 0.1), 0px 1px 4px 0px rgba(0, 0, 0, 0.05);
-  --pull-down-action-shadow:
-    inset 0px 0px 0px 1px rgba(0, 0, 0, 0.12),
-    0px 2px 9px -2.1px rgba(0, 0, 0, 0.38),
-    0px 3px 17px -4.3px rgba(0, 0, 0, 0.12),
-    0px 7px 30px -5.5px rgba(0, 0, 0, 0.09);
 }
 .theme-light {
   --canvas-background: var(--editor-bg-color);
@@ -1942,8 +1929,8 @@ body {
   --alternating-color-1-hover-active: var(--color-d-yellow-40);
   --alternating-color-2: var(--color-d-red-40);
   --alternating-color-2-hover-active: var(--color-d-red-50);
-  --alternating-color-3: var(--color-d-blue-50);
-  --alternating-color-3-hover-active: var(--color-d-blue-60);
+  --alternating-color-3: var(--color-d-blue-40);
+  --alternating-color-3-hover-active: var(--color-d-blue-50);
   --shadow-s:
     0px 1px 2px rgba(0, 0, 0, 0.228), 0px 3.4px 6.7px rgba(0, 0, 0, 0.242),
     0px 15px 30px rgba(0, 0, 0, 0.27);
@@ -2113,8 +2100,6 @@ body {
   --checkbox-color-hover: var(--color-d-green-40);
   --checked-border-color: rgba(255, 255, 255, 0.15);
   --checked-border-color-hover: rgba(255, 255, 255, 0.1);
-  --checkbox-border-color: var(--color-d-gray-70);
-  --checkbox-border-color-hover: var(--color-d-gray-60);
   --checklist-bg: var(--color-d-gray-110);
   --checklist-shadow-hover: 0px 0px 0px 3px rgba(0, 0, 0, 0.3);
   --checklist-done-color: var(--text-muted);
@@ -2290,7 +2275,6 @@ body {
     inset 0px 0px 0px 1px rgba(0, 0, 0, 0.2),
     0px 0px 0px 1px rgba(255, 255, 255, 0.04);
   --slider-thumb-bg: var(--color-d-gray-20);
-  --slider-thumb-border-width: 0px;
   --slider-thumb-shadow:
     inset 0px 0px 0px 1px rgba(0, 0, 0, 0.35),
     inset 0px 1px 0px 1px rgba(255, 255, 255, 0.3),
@@ -2800,7 +2784,7 @@ body {
     var(--link-ahref-color-hover) var(--link-decoration-opacity),
     transparent
   );
-  --link-unresolved-color: var(--color-d-gray-50);
+  --link-unresolved-color: var(--color-d-gray-40);
   --link-unresolved-decoration-color: color-mix(
     in srgb,
     var(--link-unresolved-color) var(--link-decoration-opacity),
@@ -2908,18 +2892,8 @@ body {
   --background-modifier-hover: rgba(0, 0, 0, 0.3);
   --mobile-sidebar-background: var(--background-secondary);
   --nav-item-color: var(--text-muted);
-  --mobile-toolbar-bg: color-mix(
-    in srgb,
-    var(--editor-bg-color) 50%,
-    var(--background-primary-alt)
-  );
   --navbar-shadow:
     0px 4px 20px 0px rgba(0, 0, 0, 0.4), 0px 1px 4px 0px rgba(0, 0, 0, 0.3);
-  --pull-down-action-shadow:
-    inset 0px 0px 0px 1px rgba(255, 255, 255, 0.09),
-    0px 2px 9px -2.1px rgba(0, 0, 0, 0.4),
-    0px 3px 17px -4.3px rgba(0, 0, 0, 0.3),
-    0px 7px 30px -5.5px rgba(0, 0, 0, 0.2);
 }
 .theme-dark {
   --canvas-background: var(--editor-bg-color);
@@ -3082,14 +3056,6 @@ body:not(.is-phone)
 .mobile-navbar {
   border-top: 1px solid var(--background-modifier-border);
   box-shadow: var(--navbar-shadow);
-}
-.mobile-toolbar {
-  width: calc(100% - 2 * var(--size-4-2));
-  background: var(--mobile-toolbar-bg);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-l);
-  margin: calc(-1 * var(--size-2-3)) var(--size-4-2) var(--size-4-2)
-    var(--size-4-2);
 }
 .workspace-ribbon .side-dock-actions .clickable-icon,
 .workspace-ribbon .side-dock-settings .clickable-icon {
@@ -3360,23 +3326,26 @@ body.sb-word-count-only .status-bar-item:not(.plugin-word-count, .mod-loading) {
 .is-grabbing .workspace-tabs {
   background: var(--titlebar-background);
 }
-.is-mobile button:not(button.clickable-icon),
-button:not(button.clickable-icon) {
+/* Buttons Obsidian draws flat with their own compact padding (number stepper,
+date picker footer, menu back, copy code) are left to Obsidian: the padding
+here is for framed buttons and made them jump on press and swell on phones. */
+.is-mobile button:not(button.clickable-icon, .stepper-button, .date-picker-footer-button, .prompt-header-back, .copy-code-button),
+button:not(button.clickable-icon, .stepper-button, .date-picker-footer-button, .prompt-header-back, .copy-code-button) {
   font-weight: var(--component-font-weight);
   padding: var(--button-padding);
   border-radius: var(--button-radius);
   transition: var(--button-anim), var(--background-anim);
   cursor: var(--cursor);
 }
-.is-mobile button:not(button.clickable-icon):active,
-button:not(button.clickable-icon):active {
+.is-mobile button:not(button.clickable-icon, .stepper-button, .date-picker-footer-button, .prompt-header-back, .copy-code-button):active,
+button:not(button.clickable-icon, .stepper-button, .date-picker-footer-button, .prompt-header-back, .copy-code-button):active {
   background: var(--interactive-normal);
   padding: var(--button-padding-active);
   box-shadow: var(--button-shadow-active);
   transition: var(--button-anim);
 }
-.is-mobile button:not(button.clickable-icon):focus-visible,
-button:not(button.clickable-icon):focus-visible {
+.is-mobile button:not(button.clickable-icon, .stepper-button, .date-picker-footer-button, .prompt-header-back, .copy-code-button):focus-visible,
+button:not(button.clickable-icon, .stepper-button, .date-picker-footer-button, .prompt-header-back, .copy-code-button):focus-visible {
   background: var(--interactive-hover);
   box-shadow: var(--button-shadow-focus);
 }
@@ -3448,7 +3417,6 @@ button[disabled],
 button[aria-disabled="true"],
 button[disabled="true"] {
   opacity: var(--disabled-component-opacity);
-  cursor: not-allowed;
 }
 .document-search-close-button,
 .modal-close-button {
@@ -4059,10 +4027,6 @@ that jumps sideways while arrowing through results is harder to scan. */
 .theme-dark.is-mobile .prompt input.prompt-input {
   background: var(--background-primary);
 }
-.pull-down-action {
-  border-radius: var(--radius-l);
-  box-shadow: var(--pull-down-action-shadow);
-}
 input[type="range"],
 input[type="range"]:hover,
 input[type="range"]:focus {
@@ -4070,6 +4034,7 @@ input[type="range"]:focus {
 }
 input[type="range"]::-webkit-slider-thumb {
   background: var(--slider-thumb-bg);
+  border-width: 0;
   box-shadow: var(--slider-thumb-shadow);
   cursor: grab;
 }
@@ -5028,9 +4993,6 @@ input[type="number"]:focus-visible {
 .checkbox-container:hover {
   box-shadow: var(--toggle-shadow-hover);
   cursor: var(--cursor);
-}
-.checkbox-container:active::after {
-  width: calc(var(--toggle-thumb-width) + 4px);
 }
 .checkbox-container:focus,
 .checkbox-container:focus-visible,
@@ -6630,7 +6592,7 @@ body {
   --callout-color: var(--callout-cite);
 }
 .cm-html-embed.cm-embed-block pre code,
-.cm-s-obsidian .cm-inline-code:not(.cm-formatting),
+.cm-s-obsidian .cm-inline-code:not(.cm-formatting, .cm-hmd-indented-code),
 .cm-s-obsidian code:not(pre code),
 .markdown-rendered code:not(pre code) {
   color: var(--inline-code-color);
@@ -6721,7 +6683,7 @@ body.embed-hide-title .embed-title {
   color: var(--alternating-color-3-hover-active);
 }
 .view-header
-  .view-action.clickable-icon:nth-child(3n + 3).mod-filled:hover
+  .view-action.clickable-icon:nth-child(3n + 3).mod-filled:active
   svg {
   fill: var(--alternating-color-3-hover-active);
 }
@@ -6872,7 +6834,6 @@ h1,
 .HyperMD-header-1.cm-line,
 .markdown-rendered h1 {
   text-align: var(--h1-text-align);
-  letter-spacing: var(--h1-letter-spacing);
   text-transform: var(--h1-text-transform);
   background: var(--h1-bg-color);
   border-width: var(--h1-border-width);
@@ -6887,7 +6848,6 @@ h2,
 .HyperMD-header-2.cm-line,
 .markdown-rendered h2 {
   text-align: var(--h2-text-align);
-  letter-spacing: var(--h2-letter-spacing);
   text-transform: var(--h2-text-transform);
   background: var(--h2-bg-color);
   border-width: var(--h2-border-width);
@@ -6902,7 +6862,6 @@ h3,
 .HyperMD-header-3.cm-line,
 .markdown-rendered h3 {
   text-align: var(--h3-text-align);
-  letter-spacing: var(--h3-letter-spacing);
   text-transform: var(--h3-text-transform);
   background: var(--h3-bg-color);
   border-width: var(--h3-border-width);
@@ -6917,7 +6876,6 @@ h4,
 .HyperMD-header-4.cm-line,
 .markdown-rendered h4 {
   text-align: var(--h4-text-align);
-  letter-spacing: var(--h4-letter-spacing);
   text-transform: var(--h4-text-transform);
   background: var(--h4-bg-color);
   border-width: var(--h4-border-width);
@@ -6932,7 +6890,6 @@ h5,
 .HyperMD-header-5.cm-line,
 .markdown-rendered h5 {
   text-align: var(--h5-text-align);
-  letter-spacing: var(--h5-letter-spacing);
   text-transform: var(--h5-text-transform);
   background: var(--h5-bg-color);
   border-width: var(--h5-border-width);
@@ -6947,7 +6904,6 @@ h6,
 .HyperMD-header-6.cm-line,
 .markdown-rendered h6 {
   text-align: var(--h6-text-align);
-  letter-spacing: var(--h6-letter-spacing);
   text-transform: var(--h6-text-transform);
   background: var(--h6-bg-color);
   border-width: var(--h6-border-width);
@@ -7088,7 +7044,7 @@ body .cm-strikethrough,
 body p del {
   color: var(--strikethrough-color);
 }
-body .cm-s-obsidian span.cm-inline-code,
+body .cm-s-obsidian span.cm-inline-code:not(.cm-hmd-indented-code),
 body code {
   color: var(--inline-code-color);
   background: var(--inline-code-bg);
@@ -7238,10 +7194,13 @@ muted text drops below 4.5:1 in dark mode. */
 }
 /* Obsidian mobile pulls .metadata-content 12px outwards (translate and
 100% + 24px width) to reach the screen edge; inside the theme's framed
-properties card that pushes it past the frame on both sides. */
+properties card that pushes it past the frame on both sides, and its own
+fill drew a second card inside the first. */
 .is-mobile .metadata-container .metadata-content {
   transform: none;
   width: auto;
+  padding: 0;
+  background: none;
 }
 .metadata-property-icon {
   padding-inline-start: var(--size-2-3);
@@ -8461,7 +8420,6 @@ body.alt-folder-icons
 .search-result-file-match:hover .search-result-file-match-destination-file {
   color: var(--search-result-dest-file-color);
   background: var(--search-result-dest-file-bg);
-  border-radius: var(--radius-s);
   box-shadow: var(--search-result-dest-file-shadow);
   transition:
     background var(--anim-duration-superfast) var(--anim-motion-smooth),
@@ -8540,8 +8498,6 @@ body:not(.is-phone) .mod-root .workspace-leaf-content,
 .callout-title,
 .callout-content,
 .status-bar,
-.mobile-toolbar,
-.pull-down-action,
 .is-mobile .modal,
 kbd,
 span.setting-hotkey,
@@ -9344,6 +9300,9 @@ Text in notes (editor, title, properties) shows its caret instead. Tree
 rows moved with the arrow keys keep Obsidian's 2px ring, in the accent. */
 body {
   --ps-focus-ring: var(--ps-accent-text);
+  /* The filled part of a slider (1.15+): the button fill is 1.6:1 on the dark
+  track. */
+  --slider-fill-background: var(--ps-accent-text);
 }
 :is(
     button,
@@ -9364,13 +9323,31 @@ body {
         .metadata-container *
       ),
     [tabindex]:not([tabindex="-1"], [contenteditable], .cm-content, .cm-scroller, .metadata-container *)
-  ):focus-visible {
+  ):not(.stepper-button, .sidebar-toggle-button, .bases-table-container):focus-visible {
   --background-modifier-border-focus: transparent;
   outline: 3px solid var(--ps-focus-ring) !important;
   outline-offset: 2px !important;
 }
 :is(.has-focus, .has-active-menu, .is-being-renamed) {
   --background-modifier-border-focus: var(--ps-focus-ring);
+}
+/* Controls that sit edge to edge or are clipped by their parent keep the ring
+Obsidian draws inside them, in the accent. A focused Bases table marks its
+active cell, so the whole table needs no ring. */
+:is(
+    .stepper-button,
+    .sidebar-toggle-button,
+    .date-picker-day,
+    .metadata-properties-heading,
+    .multi-select-pill
+  ):focus-visible {
+  --background-modifier-border-focus: var(--ps-focus-ring);
+}
+.metadata-property:focus-visible {
+  box-shadow: 0 0 0 2px var(--ps-focus-ring);
+}
+.bases-toolbar .bases-toolbar-item.bases-toolbar-views-menu .text-icon-button:focus-visible {
+  outline-offset: -3px !important;
 }
 @media (forced-colors: active) {
   :focus-visible {
@@ -9483,7 +9460,7 @@ already-unconstrained note. */
     .markdown-rendered.is-readable-line-width.iframe-wide,
     .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width.iframe-wide
   )
-  iframe {
+  :is(iframe, .webview-frame) {
   width: var(--line-width-wide, calc(var(--file-line-width) * 1.5));
   max-width: var(--line-width-wide, calc(var(--file-line-width) * 1.5));
   margin-inline: calc(
@@ -9515,10 +9492,12 @@ on as well - no per-class opt-in rule is needed here. */
     .markdown-rendered.iframe-max,
     .markdown-source-view.mod-cm6.is-live-preview.iframe-max
   )
-  iframe {
-  width: 100cqw;
-  max-width: 100cqw;
-  margin-inline: calc(50% - 50cqw);
+  :is(iframe, .webview-frame) {
+  /* 16px short of the pane: it leaves room for the scrollbar, which otherwise
+  made the note scroll sideways. */
+  width: calc(100cqw - 16px);
+  max-width: calc(100cqw - 16px);
+  margin-inline: calc(50% - 50cqw + 8px);
 }
 :is(
     .markdown-rendered.table-100,
@@ -9534,7 +9513,7 @@ on as well - no per-class opt-in rule is needed here. */
     .markdown-rendered.iframe-100,
     .markdown-source-view.mod-cm6.is-live-preview.iframe-100
   )
-  iframe {
+  :is(iframe, .webview-frame) {
   width: 100%;
   max-width: 100%;
 }
