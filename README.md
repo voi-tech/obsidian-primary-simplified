@@ -241,6 +241,11 @@ cssclasses: [banner, banner-fade, banner-icon, banner-title, y40]
 Notes handled by the Pixel Banner or Banners plugins are left alone. Banner
 height is set under Style Settings > Banner.
 
+## Contributing
+
+Bug reports and small pull requests are welcome: see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Attribution
 
 Primary Simplified is an independent fork of Primary. It is not affiliated with

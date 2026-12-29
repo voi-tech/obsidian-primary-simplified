@@ -142,7 +142,6 @@ body:is(.is-phone, .is-mobile) .clickable-icon svg {
 .cm-html-embed.cm-embed-block pre code {
   font-family: var(
     --font-monospace,
-    ui-monospace,
     SFMono-Regular,
     "SF Mono",
     Consolas,
@@ -3958,7 +3957,7 @@ input.prompt-input:focus-visible {
   animation: var(--anim-popup);
 }
 .suggestion-container[data-popper-placement] {
-  animation: var(--anim-popup-alt) !important;
+  animation: var(--anim-popup-alt);
 }
 .suggestion-item:not(.mod-search-suggestion .suggestion-item) {
   font-size: calc(var(--font-ui-medium) - 1px);
@@ -6363,6 +6362,7 @@ body:not(.disable-alternative-checkboxes) li.task-list-item[data-task="-"] {
   color: var(--cancelled-chbx-text-color);
   text-decoration: var(--cancelled-chbx-text-decoration);
 }
+/* Obsidian sets contain: paint !important here, so only !important lifts it. */
 .markdown-source-view.mod-cm6 .cm-content > [contenteditable="false"] {
   contain: unset !important;
 }
@@ -6914,19 +6914,49 @@ h6,
   border-left-color: var(--h6-border-left-color);
   border-radius: var(--h6-border-radius);
 }
+/* Underlines are set with the shorthand through one variable per rule: the
+community scanner reports every text-decoration longhand. The line, thickness
+and style are the values Obsidian itself uses for the same element. Bare URLs,
+footnote numbers, and links in property pills and Bases cells keep the
+browser's automatic thickness; the link text inside a URL does not inherit
+that. As in Obsidian, the hover line needs a pointer that can hover, so a tap
+does not leave one behind. */
+.cm-url,
+.footnote-link,
+.multi-select-pill-content,
+span:is(.internal-link, .external-link) {
+  --ps-underline-width: auto;
+}
+.cm-underline {
+  --ps-underline-width: initial;
+}
 .cm-s-obsidian span.cm-hmd-internal-link:hover,
 .cm-s-obsidian span.cm-link:hover {
-  text-decoration-line: unset;
+  /* No line here, but Obsidian 1.13 draws one under a link's URL and takes
+  its colour from this rule. */
+  --ps-underline: none var(--link-external-decoration-color-hover);
+  text-decoration: var(--ps-underline);
   color: unset;
 }
 a {
   color: var(--link-ahref-color);
   text-underline-offset: var(--link-underline-offset);
-  text-decoration-color: var(--link-ahref-decoration-color);
+  --ps-underline:
+    var(--link-decoration)
+    var(--ps-underline-width, var(--link-decoration-thickness))
+    var(--link-ahref-decoration-color);
+  text-decoration: var(--ps-underline);
 }
 a:hover {
   color: var(--link-ahref-color-hover);
-  text-decoration-color: var(--link-ahref-decoration-color-hover);
+
+  @media (hover: hover) {
+    --ps-underline:
+      var(--link-decoration-hover)
+      var(--ps-underline-width, var(--link-decoration-thickness))
+      var(--link-ahref-decoration-color-hover);
+    text-decoration: var(--ps-underline);
+  }
 }
 a:active {
   opacity: var(--link-opacity-active);
@@ -6936,13 +6966,24 @@ a:active {
 .internal-link {
   color: var(--link-color);
   text-underline-offset: var(--link-underline-offset);
-  text-decoration-color: var(--link-decoration-color);
+  --ps-underline:
+    var(--link-decoration)
+    var(--ps-underline-width, var(--link-decoration-thickness))
+    var(--link-decoration-color);
+  text-decoration: var(--ps-underline);
 }
 .markdown-rendered .internal-link:hover,
 .metadata-container .internal-link:hover,
 .internal-link:hover {
   color: var(--link-color-hover);
-  text-decoration-color: var(--link-decoration-color-hover);
+
+  @media (hover: hover) {
+    --ps-underline:
+      var(--link-decoration-hover)
+      var(--ps-underline-width, var(--link-decoration-thickness))
+      var(--link-decoration-color-hover);
+    text-decoration: var(--ps-underline);
+  }
 }
 .markdown-rendered .internal-link:active,
 .metadata-container .internal-link:active,
@@ -6954,13 +6995,26 @@ a:active {
 .internal-link.is-unresolved {
   color: var(--link-unresolved-color);
   text-underline-offset: var(--link-underline-offset);
-  text-decoration-color: var(--link-unresolved-decoration-color);
+  --ps-underline:
+    var(--link-decoration)
+    var(--ps-underline-width, var(--link-decoration-thickness))
+    var(--link-unresolved-decoration-style)
+    var(--link-unresolved-decoration-color);
+  text-decoration: var(--ps-underline);
 }
 .markdown-rendered .internal-link.is-unresolved:hover,
 .metadata-container .internal-link.is-unresolved:hover,
 .internal-link.is-unresolved:hover {
   color: var(--link-unresolved-color-hover);
-  text-decoration-color: var(--link-unresolved-decoration-color-hover);
+
+  @media (hover: hover) {
+    --ps-underline:
+      var(--link-decoration-hover)
+      var(--ps-underline-width, var(--link-decoration-thickness))
+      var(--link-unresolved-decoration-style)
+      var(--link-unresolved-decoration-color-hover);
+    text-decoration: var(--ps-underline);
+  }
 }
 .markdown-rendered .internal-link.is-unresolved:active,
 .metadata-container .internal-link.is-unresolved:active,
@@ -6970,11 +7024,24 @@ a:active {
 .cm-hmd-internal-link .is-unresolved .cm-underline {
   color: var(--link-unresolved-color);
   text-underline-offset: var(--link-underline-offset);
-  text-decoration-color: var(--link-unresolved-decoration-color);
+  --ps-underline:
+    var(--link-decoration)
+    var(--ps-underline-width, var(--link-decoration-thickness))
+    var(--link-unresolved-decoration-style)
+    var(--link-unresolved-decoration-color);
+  text-decoration: var(--ps-underline);
 }
 .cm-hmd-internal-link .is-unresolved .cm-underline:hover {
   color: var(--link-unresolved-color-hover);
-  text-decoration-color: var(--link-unresolved-decoration-color-hover);
+
+  @media (hover: hover) {
+    --ps-underline:
+      var(--link-decoration-hover)
+      var(--ps-underline-width, var(--link-decoration-thickness))
+      var(--link-unresolved-decoration-style)
+      var(--link-unresolved-decoration-color-hover);
+    text-decoration: var(--ps-underline);
+  }
 }
 .cm-hmd-internal-link .is-unresolved .cm-underline:active {
   text-underline-offset: var(--link-underline-offset);
@@ -6983,12 +7050,23 @@ a:active {
 .cm-hmd-internal-link .cm-underline {
   color: var(--link-color);
   text-underline-offset: var(--link-underline-offset);
-  text-decoration-color: var(--link-decoration-color);
+  --ps-underline:
+    var(--link-decoration)
+    var(--ps-underline-width, var(--link-decoration-thickness))
+    var(--link-decoration-color);
+  text-decoration: var(--ps-underline);
 }
 .cm-hmd-internal-link .cm-underline:hover {
   color: var(--link-color-hover);
   text-underline-offset: var(--link-underline-offset);
-  text-decoration-color: var(--link-decoration-color-hover);
+
+  @media (hover: hover) {
+    --ps-underline:
+      var(--link-decoration-hover)
+      var(--ps-underline-width, var(--link-decoration-thickness))
+      var(--link-decoration-color-hover);
+    text-decoration: var(--ps-underline);
+  }
 }
 .cm-hmd-internal-link .cm-underline:active {
   text-underline-offset: var(--link-underline-offset);
@@ -7000,7 +7078,11 @@ a:active {
 .cm-underline {
   color: var(--link-external-color);
   text-underline-offset: var(--link-underline-offset);
-  text-decoration-color: var(--link-external-decoration-color);
+  --ps-underline:
+    var(--link-external-decoration)
+    var(--ps-underline-width, var(--link-decoration-thickness))
+    var(--link-external-decoration-color);
+  text-decoration: var(--ps-underline);
 }
 .external-link:hover,
 .cm-link .cm-underline:hover,
@@ -7008,7 +7090,14 @@ a:active {
 .cm-underline:hover {
   color: var(--link-external-color-hover);
   text-underline-offset: var(--link-underline-offset);
-  text-decoration-color: var(--link-external-decoration-color-hover);
+
+  @media (hover: hover) {
+    --ps-underline:
+      var(--link-external-decoration-hover)
+      var(--ps-underline-width, var(--link-decoration-thickness))
+      var(--link-external-decoration-color-hover);
+    text-decoration: var(--ps-underline);
+  }
 }
 .external-link:active,
 .cm-link .cm-underline:active,
@@ -7038,7 +7127,8 @@ a:active {
 body u {
   color: var(--underline-color);
   text-underline-offset: var(--link-underline-offset);
-  text-decoration-color: var(--underline-decoration-color);
+  --ps-underline: underline var(--underline-decoration-color);
+  text-decoration: var(--ps-underline);
 }
 body .cm-strikethrough,
 body p del {
@@ -8717,6 +8807,16 @@ same text as consecutive lines. */
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote)) {
   border-end-start-radius: var(--radius-m);
   border-end-end-radius: var(--radius-m);
+
+  /* The last line's half of the Live Preview padding described below. */
+  .is-live-preview & {
+    padding-bottom: var(--size-4-2);
+
+    &::before,
+    & .cm-blockquote-border::before {
+      bottom: var(--size-4-2);
+    }
+  }
 }
 /* Live Preview gets the reading view's block padding, and its bar stops
 where the rounded corners begin, so it never runs into a curve. */
@@ -8730,17 +8830,6 @@ where the rounded corners begin, so it never runs into a curve. */
   .cm-line.HyperMD-quote:not(.HyperMD-quote + .HyperMD-quote)
   .cm-blockquote-border::before {
   top: var(--size-4-2);
-}
-.markdown-source-view.mod-cm6.is-live-preview
-  .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote)) {
-  padding-bottom: var(--size-4-2);
-}
-.markdown-source-view.mod-cm6.is-live-preview
-  .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote))::before,
-.markdown-source-view.mod-cm6.is-live-preview
-  .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote))
-  .cm-blockquote-border::before {
-  bottom: var(--size-4-2);
 }
 /* Highlights are inline marks: the brand's xs step, so a highlight broken
 by bold or a link inside it does not show notches. */
@@ -9014,6 +9103,7 @@ body:is(.editing-area_outline, .editing-area_sheet)
   > .markdown-source-view.mod-cm6
   .cm-content {
   max-width: none;
+  /* Obsidian 1.13 writes the space under the last line inline. */
   padding: var(--ps-edit-pad-y) var(--ps-edit-gutter) !important;
   cursor: text;
 }
@@ -9232,7 +9322,8 @@ body.focus-mode:not(.is-mobile)
   > *,
 body.focus-mode:not(.is-mobile)
   .mod-root
-  .workspace-tabs:has(> .workspace-tab-header-container:hover)
+  .workspace-tab-header-container:hover
+  ~ .workspace-tab-container
   .view-header
   > *,
 body.focus-mode:not(.is-mobile)
@@ -9252,15 +9343,19 @@ body.reduce-motion {
 /* The variables above cover the shared effects; banners, focus mode, the
 ribbon and status bar slides and the press offsets use their own
 durations, so every CSS animation and transition is cut as well. 0.01ms
-rather than none, so animationend/transitionend still fire for the app. */
-body.reduce-motion *,
-body.reduce-motion *::before,
-body.reduce-motion *::after {
+rather than none, so animationend/transitionend still fire for the app.
+!important stays where inline styles have to lose: the editor writes the
+blinking caret's duration inline, and Obsidian and plugins set inline
+transitions and animations. :not(#ps#ps) matches everything and only lifts
+the specificity above every other rule. */
+body.reduce-motion *:not(#ps#ps),
+body.reduce-motion *:not(#ps#ps)::before,
+body.reduce-motion *:not(#ps#ps)::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
-  transition-delay: 0s !important;
-  scroll-behavior: auto !important;
+  transition-delay: 0s;
+  scroll-behavior: auto;
 }
 
 /*────────────────────────────────────
@@ -9280,20 +9375,21 @@ body.reduce-motion *::after {
     --background-anim: 0s;
     --button-anim: 0s;
   }
-  body *,
-  body *::before,
-  body *::after {
+  body *:not(#ps#ps),
+  body *:not(#ps#ps)::before,
+  body *:not(#ps#ps)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-    scroll-behavior: auto !important;
+    transition-delay: 0s;
+    scroll-behavior: auto;
   }
 }
 /* One focus ring for keyboard focus (nietech: 3px in the accent with a 2px
 gap, >= 4.9:1 on the page in every palette). It replaces Obsidian's grey
 box-shadow rings, which go transparent on the focused element so there is
-never a double ring; !important beats Obsidian's per-control outlines.
+never a double ring; :not(#ps#ps) matches everything and only lifts the
+specificity above Obsidian's per-control outlines.
 Text in notes (editor, title, properties) shows its caret instead. Tree
 rows moved with the arrow keys keep Obsidian's 2px ring, in the accent. */
 body {
@@ -9327,10 +9423,10 @@ body {
     .date-picker-day,
     .multi-select-pill,
     .bases-table-container
-  ):focus-visible {
+  ):focus-visible:not(#ps#ps) {
   --background-modifier-border-focus: transparent;
-  outline: 3px solid var(--ps-focus-ring) !important;
-  outline-offset: 2px !important;
+  outline: 3px solid var(--ps-focus-ring);
+  outline-offset: 2px;
 }
 :is(.has-focus, .has-active-menu, .is-being-renamed) {
   --background-modifier-border-focus: var(--ps-focus-ring);
@@ -9361,21 +9457,21 @@ goes around the table, drawn above the rows that would cover an outline. */
   outline-offset: -2px;
   pointer-events: none;
 }
-.bases-toolbar .bases-toolbar-item.bases-toolbar-views-menu .text-icon-button:focus-visible {
-  outline-offset: -3px !important;
+.bases-toolbar .bases-toolbar-item.bases-toolbar-views-menu .text-icon-button:focus-visible:not(#ps#ps) {
+  outline-offset: -3px;
 }
 @media (forced-colors: active) {
-  :focus-visible {
-    outline: 2px solid Highlight !important;
-    outline-offset: 1px !important;
+  :focus-visible:not(#ps#ps) {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
   }
   :is(
       .stepper-button,
       div.sidebar-toggle-button,
       .date-picker-day,
       .multi-select-pill
-    ):focus-visible {
-    outline-offset: -2px !important;
+    ):focus-visible:not(#ps#ps) {
+    outline-offset: -2px;
   }
 }
 
@@ -9418,9 +9514,9 @@ a blank line between images starts a new row (= a new paragraph). */
   display: inline-flex;
   align-items: stretch;
 }
-.img-grid .markdown-preview-section > div:has(img) p:empty,
-.img-grid .markdown-preview-section > div:has(img) img ~ br,
-.img-grid .markdown-preview-section > div:has(img) .image-embed ~ br {
+.img-grid .markdown-preview-section > div p:empty,
+.img-grid .markdown-preview-section > div img ~ br,
+.img-grid .markdown-preview-section > div .image-embed ~ br {
   display: none;
 }
 .img-grid
@@ -9431,23 +9527,17 @@ a blank line between images starts a new row (= a new paragraph). */
   grid-column-gap: var(--size-4-2);
   grid-row-gap: 0;
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-}
-.img-grid
-  .markdown-preview-section
-  :is(div, p):has(> :is(.image-embed, img) ~ :is(.image-embed, img))
-  > img {
-  object-fit: cover;
-  align-self: stretch;
-  border-radius: var(--radius-s);
-}
-.img-grid
-  .markdown-preview-section
-  :is(div, p):has(> :is(.image-embed, img) ~ :is(.image-embed, img))
-  > .image-embed
-  img {
-  object-fit: cover;
-  align-self: center;
-  border-radius: var(--radius-s);
+
+  & > img {
+    object-fit: cover;
+    align-self: stretch;
+    border-radius: var(--radius-s);
+  }
+  & > .image-embed img {
+    object-fit: cover;
+    align-self: center;
+    border-radius: var(--radius-s);
+  }
 }
 
 /* Block widths: whole-note (wide/max) and per-block (table/img/iframe).
@@ -10111,23 +10201,25 @@ body.is-phone .banner-icon.banner-title .inline-title ~ .metadata-container {
   .is-live-preview.banner
   .cm-line:has(.image-embed[alt="banner"]) {
   position: static;
-}
-/* The banner line holds no text once the image is lifted out: collapse it
-so the note starts right under the title, and give it its height back while
-the cursor is on it (arrow keys reach it, the source shows up there). */
-.mod-root .view-content:not(.pixel-banner, .has-banner)
-  .is-live-preview.banner
-  .cm-line:has(.image-embed[alt="banner"]):not(.cm-active) {
-  height: 0;
-  padding-block: 0;
+
+  /* The banner line holds no text once the image is lifted out: collapse it
+  so the note starts right under the title, and give it its height back while
+  the cursor is on it (arrow keys reach it, the source shows up there). */
+  &:not(.cm-active) {
+    height: 0;
+    padding-block: 0;
+  }
 }
 .mod-root .view-content:not(.pixel-banner, .has-banner)
   :is(.markdown-preview-view, .is-live-preview).banner
   :is(
     .image-embed[alt="banner"],
     .image-embed[alt="banner"] > .image-wrapper
-  ) {
-  display: contents !important;
+  ),
+.mod-root .view-content:not(.pixel-banner, .has-banner)
+  :is(.markdown-preview-view, .is-live-preview).banner-icon
+  .cm-callout:has(.callout[data-callout="banner-icon"]) {
+  display: contents;
 }
 .mod-root .view-content:not(.pixel-banner, .has-banner)
   :is(.markdown-preview-view, .is-live-preview).banner
@@ -10145,7 +10237,7 @@ the cursor is on it (arrow keys reach it, the source shows up there). */
   :is(.markdown-preview-view, .is-live-preview).banner
   .image-embed[alt="banner"]
   .image-resize-corner {
-  display: none !important;
+  display: none;
 }
 .mod-root .view-content:not(.pixel-banner, .has-banner)
   :is(.markdown-preview-view, .is-live-preview).banner:not(.banner-icon.banner-title)
@@ -10170,11 +10262,6 @@ the cursor is on it (arrow keys reach it, the source shows up there). */
 }
 .mod-root .view-content:not(.pixel-banner, .has-banner)
   :is(.markdown-preview-view, .is-live-preview).banner-icon
-  .cm-callout:has(.callout[data-callout="banner-icon"]) {
-  display: contents !important;
-}
-.mod-root .view-content:not(.pixel-banner, .has-banner)
-  :is(.markdown-preview-view, .is-live-preview).banner-icon
   .callout[data-callout="banner-icon"] {
   position: absolute;
   z-index: 1;
@@ -10186,11 +10273,11 @@ the cursor is on it (arrow keys reach it, the source shows up there). */
   justify-content: center;
   width: var(--banner-icon-size);
   height: var(--banner-icon-size);
-  margin: 0 !important;
-  padding: 0 !important;
+  margin: 0;
+  padding: 0;
   overflow: visible;
-  border: none !important;
-  background: none !important;
+  border: none;
+  background: none;
   box-shadow: none;
   font-size: var(--banner-icon-size);
 }

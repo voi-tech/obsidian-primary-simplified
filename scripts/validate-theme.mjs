@@ -62,11 +62,16 @@ const stripComments = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) =>
 const bare = stripComments(css);
 const lineOf = (index) => bare.slice(0, index).split("\n").length;
 
-/** Top-level and one-level-nested rules: { selector, body, line }. */
+/**
+ * Rules at any depth inside at-rules, plus CSS-nested rules:
+ * { selector, body, line }. A nested rule is listed on its own with "&"
+ * replaced by the parent selector, and its text is left out of the parent's
+ * body, so every check below sees plain rules.
+ */
 function readRules(text) {
   const rules = [];
+  const stack = [];
   let i = 0;
-  let depth = 0;
   let start = 0;
   while (i < text.length) {
     const ch = text[i];
@@ -81,33 +86,48 @@ function readRules(text) {
       continue;
     }
     if (ch === "{") {
-      if (depth <= 1) {
-        const selector = text.slice(start, i).trim().replace(/\s+/g, " ");
-        let d = 1;
-        let j = i + 1;
-        while (j < text.length && d > 0) {
-          if (text[j] === "{") d += 1;
-          if (text[j] === "}") d -= 1;
-          j += 1;
-        }
-        if (selector && !selector.startsWith("@")) {
-          rules.push({
-            selector,
-            body: text.slice(i + 1, j - 1),
-            line: lineOf(start),
-          });
-        }
+      const own = text.slice(start, i).trim().replace(/\s+/g, " ");
+      const parent = stack.findLast((entry) => entry.rule)?.rule;
+      let rule = null;
+      if (own && !own.startsWith("@")) {
+        const selector = parent
+          ? own.replace(/&/g, () => `:is(${parent.selector})`)
+          : own;
+        rule = { selector, body: "", line: lineOf(start) };
+        rules.push(rule);
+      } else if (own && parent) {
+        // Declarations in an at-rule inside a rule belong to that rule.
+        rule = { selector: parent.selector, body: "", line: lineOf(start) };
+        rules.push(rule);
       }
-      depth += 1;
+      stack.push({ rule });
       i += 1;
       start = i;
       continue;
     }
     if (ch === "}") {
-      depth -= 1;
+      const { rule } = stack.pop() ?? {};
+      if (rule) rule.body += text.slice(start, i);
       i += 1;
       start = i;
       continue;
+    }
+    // A semicolon ends a declaration (or a statement at-rule), so it can
+    // never be part of the selector of a rule nested after it.
+    if (ch === ";") {
+      const { rule } = stack.at(-1) ?? {};
+      if (rule) {
+        const declaration = text.slice(start, i + 1);
+        if (!/[:@]/.test(declaration) && declaration.trim() !== ";") {
+          fail(
+            "bad-declaration",
+            `not a declaration: ${declaration.trim().slice(0, 90)}`,
+            lineOf(start),
+          );
+        }
+        rule.body += declaration;
+        start = i + 1;
+      } else if (/^\s*@/.test(text.slice(start, i))) start = i + 1;
     }
     i += 1;
   }
